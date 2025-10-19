@@ -1,0 +1,73 @@
+{% extends 'Layout/app.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">music</div>
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="age">Enter your age:</label>
+                            <input type="text" id="age" name="age" required class="form-control">
+                            
+                        </div>
+                
+                        <br>
+
+                        <label for="Gender">Select gender</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="gender" id="male" value="male" required>
+                            <label class="form-check-label" for="male">
+                              Male
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="gender" id="female" value="female" required>
+                            <label class="form-check-label" for="female">
+                              Female
+                            </label>
+                          </div>
+                
+                        <br><br>
+                
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col">
+                                    <button type="submit" class="btn btn-primary btn-sm">Get Music Recommendation</button>
+                                </div>
+                                <div class="col">
+                                    <button type="reset" class="btn btn-secondary btn-sm w-25">Reset</button>
+                                </div>
+                            </div>
+                            <!-- <button type="submit" class="btn btn-primary btn-sm">Get Music Recommendation</button> -->
+                        </div>
+        
+                        <br>
+                        <br>
+                        <div>
+                        {% if recommended_genre %}
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>We recommend you listen to:</strong> {{ recommended_genre }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                          </div>
+                        {% endif %}
+                    
+                        {% if error_message %}
+                            <p style="color: red;">{{ error_message }}</p>
+                        {% endif %}
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+{% endblock %}
